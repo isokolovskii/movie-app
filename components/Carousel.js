@@ -1,6 +1,6 @@
-import React from 'react'
+import React, { memo } from 'react'
 
-const Carousel = () => (
+const Carousel = memo(() => (
   <div id='carouselExampleIndicators' className='carousel slide my-4' data-ride='carousel'>
     <ol className='carousel-indicators'>
       <li data-target='#carouselExampleIndicators' data-slide-to='0' className='active'></li>
@@ -37,6 +37,8 @@ const Carousel = () => (
       <span className='sr-only'>Next</span>
     </a>
   </div>
-)
+))
+
+Carousel.displayName = 'Carousel'
 
 export default Carousel

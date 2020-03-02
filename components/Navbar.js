@@ -1,6 +1,6 @@
-import React from 'react'
+import React, { memo } from 'react'
 
-const Navbar = () => (
+const Navbar = memo(() => (
   <nav className='navbar navbar-expand-lg navbar-dark bg-dark fixed-top'>
     <div className='container'>
       <a className='navbar-brand' href='#'>
@@ -44,6 +44,8 @@ const Navbar = () => (
       </div>
     </div>
   </nav>
-)
+))
+
+Navbar.displayName = 'Navbar'
 
 export default Navbar

@@ -1,6 +1,6 @@
-import React from 'react'
+import React, { memo } from 'react'
 
-const SideMenu = () => (
+const SideMenu = memo(() => (
   <>
     <h1 className='my-4'>Shop Name</h1>
     <div className='list-group'>
@@ -15,6 +15,8 @@ const SideMenu = () => (
       </a>
     </div>
   </>
-)
+))
+
+SideMenu.displayName = 'SideMenu'
 
 export default SideMenu

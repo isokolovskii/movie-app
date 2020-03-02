@@ -1,29 +1,32 @@
-import React from 'react'
+import React, { memo } from 'react'
 import PropTypes from 'prop-types'
 
-const MovieCard = ({ title, price, description, image }) => (
+const shorten = (text, maxLength = 100) =>
+  text && text.length >= maxLength ? text.substr(0, maxLength).trim() + '...' : text
+
+const MovieCard = memo(({ name, image, description, rating }) => (
   <div className='card h-100'>
     <a href='#'>
       <img className='card-img-top' src={image} alt='' />
     </a>
     <div className='card-body'>
       <h4 className='card-title'>
-        <a href='#'>{title}</a>
+        <a href='#'>{name}</a>
       </h4>
-      <h5>${price}</h5>
-      <p className='card-text'>{description}</p>
+      <p className='card-text'>{shorten(description, 100)}</p>
     </div>
     <div className='card-footer'>
-      <small className='text-muted'>&#9733; &#9733; &#9733; &#9733; &#9734;</small>
+      <small className='text-muted'>{rating}</small>
     </div>
   </div>
-)
+))
 
+MovieCard.displayName = 'MovieCard'
 MovieCard.propTypes = {
-  title: PropTypes.string,
-  price: PropTypes.number,
-  description: PropTypes.string,
+  name: PropTypes.string,
   image: PropTypes.string,
+  description: PropTypes.string,
+  rating: PropTypes.number,
 }
 
 export default MovieCard

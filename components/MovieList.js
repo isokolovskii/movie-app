@@ -1,66 +1,24 @@
-import React from 'react'
+import React, { memo } from 'react'
+import PropTypes from 'prop-types'
 
 import MovieCard from './MovieCard'
 
-const MovieList = () => (
-  <>
-    <div className='col-lg-4 col-md-6 mb-4'>
+const MovieList = memo(({ movies }) =>
+  movies.map((movie, index) => (
+    <div className='col-lg-4 col-md-6 mb-4' key={index}>
       <MovieCard
-        title='Item One'
-        price={24.99}
-        description='Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur!'
-        image='http://placehold.it/700x400'
+        name={movie.name}
+        image={movie.image}
+        description={movie.description}
+        rating={movie.rating}
       />
     </div>
-    <div className='col-lg-4 col-md-6 mb-4'>
-      <MovieCard
-        title='Item Two'
-        price={24.99}
-        description='Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur!'
-        image='http://placehold.it/700x400'
-      />
-    </div>
-    <div className='col-lg-4 col-md-6 mb-4'>
-      <MovieCard
-        title='Item Two'
-        price={24.99}
-        description='Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur!'
-        image='http://placehold.it/700x400'
-      />
-    </div>
-    <div className='col-lg-4 col-md-6 mb-4'>
-      <MovieCard
-        title='Item Three'
-        price={24.99}
-        description='Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur!'
-        image='http://placehold.it/700x400'
-      />
-    </div>
-    <div className='col-lg-4 col-md-6 mb-4'>
-      <MovieCard
-        title='Item Four'
-        price={24.99}
-        description='Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur!'
-        image='http://placehold.it/700x400'
-      />
-    </div>
-    <div className='col-lg-4 col-md-6 mb-4'>
-      <MovieCard
-        title='Item Five'
-        price={24.99}
-        description='Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur!'
-        image='http://placehold.it/700x400'
-      />
-    </div>
-    <div className='col-lg-4 col-md-6 mb-4'>
-      <MovieCard
-        title='Item Six'
-        price={24.99}
-        description='Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet numquam aspernatur!'
-        image='http://placehold.it/700x400'
-      />
-    </div>
-  </>
+  ))
 )
+
+MovieList.displayName = 'MovieList'
+MovieList.propTypes = {
+  movies: PropTypes.array,
+}
 
 export default MovieList
