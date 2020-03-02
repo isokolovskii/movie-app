@@ -4,7 +4,12 @@
     "es6": true
   },
   "parser": "babel-eslint",
-  "extends": ["eslint:recommended", "plugin:react/recommended", "prettier", "plugin:prettier/recommended"],
+  "extends": [
+    "eslint:recommended",
+    "plugin:react/recommended",
+    "prettier",
+    "plugin:prettier/recommended"
+  ],
   "settings": {
     "react": {
       "version": "detect"
@@ -23,12 +28,6 @@
     "no-console": "error",
     "react/jsx-key": "error",
     "react-hooks/exhaustive-deps": "off",
-    "react/jsx-filename-extension": [
-      1,
-      {
-        "extensions": [".js", ".jsx"]
-      }
-    ],
     "import/order": [
       "error",
       {

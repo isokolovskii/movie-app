@@ -12,8 +12,12 @@ const Home = () => {
   const [movies, setMovies] = useState([{}, {}, {}])
 
   const fetchMovies = useCallback(async () => {
-    const fetchedMovies = await getMovies()
-    setMovies(fetchedMovies)
+    try {
+      const fetchedMovies = await getMovies()
+      setMovies(fetchedMovies)
+    } catch {
+      setMovies([])
+    }
   }, [])
 
   useEffect(() => {
