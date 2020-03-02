@@ -4,8 +4,8 @@ import PropTypes from 'prop-types'
 import MovieCard from './MovieCard'
 
 const MovieList = memo(({ movies }) =>
-  movies.map((movie, index) => (
-    <div className='col-lg-4 col-md-6 mb-4' key={index}>
+  movies.map((movie) => (
+    <div className='col-lg-4 col-md-6 mb-4' key={movie.id}>
       <MovieCard
         name={movie.name}
         image={movie.image}
